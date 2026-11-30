@@ -1,1 +1,0 @@
-Raised the minimum `urllib3` version to 1.26.0, the first release that supports the `allowed_methods` retry option pynautobot uses.
