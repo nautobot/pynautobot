@@ -7,7 +7,8 @@ class TestCustomField:
     """Verify we can create, custom field, and custom field choices."""
 
     @pytest.fixture(scope="session")
-    def create_custom_field(self, nb_client):
+    @classmethod
+    def create_custom_field(cls, nb_client):
         """Custom field fixture."""
         data = {
             "label": "test_cf",
@@ -20,7 +21,8 @@ class TestCustomField:
         return nb_client.extras.custom_fields.create(**data)
 
     @pytest.fixture(scope="session")
-    def create_custom_field_choices(self, nb_client, create_custom_field):
+    @classmethod
+    def create_custom_field_choices(cls, nb_client, create_custom_field):
         """Custom field choices fixture."""
         data = {
             "value": "A",
@@ -43,7 +45,8 @@ class TestNotes:
     """Verify we can list and create notes as detailed endpoints."""
 
     @pytest.fixture(scope="session")
-    def create_test_object(self, nb_client):
+    @classmethod
+    def create_test_object(cls, nb_client):
         """Note object fixture."""
         return nb_client.dcim.manufacturers.create(name="test_manufacturer")
 
@@ -67,7 +70,8 @@ class TestGraphqlQueries:
     """Verify we can create and run a saved graphql query"""
 
     @pytest.fixture(scope="session")
-    def create_graphql_query(self, nb_client):
+    @classmethod
+    def create_graphql_query(cls, nb_client):
         """GraphQL query fixture."""
         query = """
             query Example($devicename: [String] = "server.networktocode.com"){
