@@ -8,7 +8,8 @@ class TestExcludeM2M:
     """Testing exclude_m2m."""
 
     @pytest.fixture(autouse=True, scope="class")
-    def skipif_version(self, nb_status):
+    @classmethod
+    def skipif_version(cls, nb_status):
         """Skip all tests in this class if the Nautobot version is less than 2.4."""
         nautobot_version = nb_status.get("nautobot-version")
         if version.parse(nautobot_version) < version.parse("2.4"):

@@ -1,0 +1,1 @@
+Updated class and session scoped test fixtures to be class methods, fixing pytest deprecation warnings.

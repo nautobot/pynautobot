@@ -1,0 +1,3 @@
+Updated the `pylint` dev dependency to v4.
+Updated the `pytest` dev dependency to v9.
+Updated the `invoke` dev dependency to v3.
