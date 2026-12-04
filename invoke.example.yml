@@ -1,0 +1,7 @@
+---
+"pynautobot":
+  python_ver: "3.11"
+  local: false
+  # image_name: "pynautobot"
+  # image_ver: "latest"
+  # pwd: "."
