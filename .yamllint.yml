@@ -10,4 +10,8 @@ rules:
   quoted-strings:
     quote-type: "double"
 ignore: |
+<<<<<<< HEAD
   .devicetype-library
+=======
+  .venv/
+>>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)

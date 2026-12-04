@@ -5,6 +5,7 @@ Uninstall from environment.
 ```bash
 pip uninstall pynautobot
 ```
+<<<<<<< HEAD
 
 ???+ example "Example output"
     ```
@@ -18,3 +19,5 @@ pip uninstall pynautobot
     Successfully uninstalled pynautobot-2.1.1
     WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
     ```
+=======
+>>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)

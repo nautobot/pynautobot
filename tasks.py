@@ -1,6 +1,11 @@
 """Tasks for use with Invoke."""
 
 import os
+<<<<<<< HEAD
+=======
+import re
+from pathlib import Path
+>>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
 
 from invoke import Collection, Exit
 from invoke import task as invoke_task
@@ -9,8 +14,12 @@ from invoke import task as invoke_task
 def is_truthy(arg):
     """Convert "truthy" strings into Booleans.
 
+<<<<<<< HEAD
     Examples
     --------
+=======
+    Examples:
+>>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
         >>> is_truthy('yes')
         True
     Args:
@@ -34,6 +43,7 @@ namespace = Collection("pynautobot")
 namespace.configure(
     {
         "pynautobot": {
+<<<<<<< HEAD
             "nautobot_ver": "stable",
             "project_name": "pynautobot",
             "python_ver": "3.12",
@@ -42,6 +52,14 @@ namespace.configure(
             "compose_files": ["docker-compose.yml"],
             "compose_http_timeout": "86400",
             "image_name": "pynautobot/nautobot",
+=======
+            "project_name": "pynautobot",
+            "python_ver": "3.14",
+            "local": is_truthy(os.getenv("INVOKE_PYNAUTOBOT_LOCAL", "false")),
+            "image_name": "pynautobot",
+            "image_ver": os.getenv("INVOKE_PYNAUTOBOT_IMAGE_VER", "latest"),
+            "pwd": Path(__file__).parent,
+>>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
         }
     }
 )
@@ -67,6 +85,7 @@ def task(function=None, *args, **kwargs):
     return task_wrapper
 
 
+<<<<<<< HEAD
 def docker_compose(context, command, **kwargs):
     """Helper function for running a specific docker compose command with all appropriate parameters and environment.
 
@@ -105,6 +124,39 @@ def run_command(context, command, service="pynautobot-dev", port=None, **kwargs)
             compose_command = f"run --rm --entrypoint '{command}'{publish} {service} "
 
         docker_compose(context, compose_command, pty=True)
+=======
+def run_command(context, exec_cmd, port=None, rm=True):
+    """Wrapper to run the invoke task commands.
+
+    Args:
+        context ([invoke.task]): Invoke task object.
+        exec_cmd ([str]): Command to run.
+        port (int): Used to serve local docs.
+        rm (bool): Whether to remove the container after running the command.
+
+    Returns:
+        result (obj): Contains Invoke result from running task.
+    """
+    if is_truthy(context.pynautobot.local):
+        print(f"LOCAL - Running command {exec_cmd}")
+        result = context.run(exec_cmd, pty=True)
+    else:
+        print(
+            f"DOCKER - Running command: {exec_cmd} container: {context.pynautobot.image_name}:{context.pynautobot.image_ver}"
+        )
+        if port:
+            result = context.run(
+                f"docker run -it {'--rm' if rm else ''} -p {port} -v {context.pynautobot.pwd}:/local {context.pynautobot.image_name}:{context.pynautobot.image_ver} sh -c '{exec_cmd}'",
+                pty=True,
+            )
+        else:
+            result = context.run(
+                f"docker run -it {'--rm' if rm else ''} -v {context.pynautobot.pwd}:/local {context.pynautobot.image_name}:{context.pynautobot.image_ver} sh -c '{exec_cmd}'",
+                pty=True,
+            )
+
+    return result
+>>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
 
 
 # ------------------------------------------------------------------------------
@@ -112,6 +164,7 @@ def run_command(context, command, service="pynautobot-dev", port=None, **kwargs)
 # ------------------------------------------------------------------------------
 @task(
     help={
+<<<<<<< HEAD
         "force_rm": "Always remove intermediate containers",
         "cache": "Whether to use Docker's cache when building the image (defaults to enabled)",
     }
@@ -119,12 +172,24 @@ def run_command(context, command, service="pynautobot-dev", port=None, **kwargs)
 def build(context, force_rm=False, cache=True):
     """Build Nautobot docker image."""
     command = "build"
+=======
+        "cache": "Whether to use Docker's cache when building images (default enabled)",
+        "force_rm": "Always remove intermediate images",
+        "hide": "Suppress output from Docker",
+    }
+)
+def build(context, cache=True, force_rm=False, hide=False):
+    """Build a Docker image."""
+    print(f"Building image {context.pynautobot.image_name}:{context.pynautobot.image_ver}")
+    command = f"docker build --tag {context.pynautobot.image_name}:{context.pynautobot.image_ver} --build-arg PYTHON_VER={context.pynautobot.python_ver} -f Dockerfile ."
+>>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
 
     if not cache:
         command += " --no-cache"
     if force_rm:
         command += " --force-rm"
 
+<<<<<<< HEAD
     print(f"Building Nautobot with Python {context.pynautobot.python_ver}...")
     print(f"Nautobot Version: {context.pynautobot.nautobot_ver}")
     docker_compose(context, command)
@@ -200,6 +265,82 @@ def pytest(context, label="", failfast=False, keepdb=False, stdout=False):
     run_command(context, " ".join(command), service="pynautobot-dev-tests")
     # Clean up after successfully running tests
     destroy(context)
+=======
+    result = context.run(command, hide=hide)
+    if result.exited != 0:
+        print(
+            f"Failed to build image {context.pynautobot.image_name}:{context.pynautobot.image_ver}\nError: {result.stderr}"
+        )
+
+
+@task
+def generate_packages(context):
+    """Generate all Python packages inside docker and copy the file locally under dist/."""
+    command = "poetry build"
+    run_command(context, command)
+
+
+@task(
+    help={
+        "check": (
+            "If enabled, check for outdated dependencies in the poetry.lock file, "
+            "instead of generating a new one. (default: disabled)"
+        )
+    }
+)
+def lock(context, check=False):
+    """Generate poetry.lock inside the library container."""
+    run_command(context, f"poetry {'check' if check else 'lock --no-update'}")
+
+
+@task
+def clean(context):
+    """Remove the project specific image."""
+    print(
+        f"Attempting to forcefully remove image {context.pynautobot.image_name}:{context.pynautobot.image_ver}"
+    )
+    context.run(f"docker rmi {context.pynautobot.image_name}:{context.pynautobot.image_ver} --force")
+    print(f"Successfully removed image {context.pynautobot.image_name}:{context.pynautobot.image_ver}")
+
+
+@task
+def rebuild(context):
+    """Clean the Docker image and then rebuild without using cache."""
+    clean(context)
+    build(context, cache=False)
+
+
+@task
+def coverage(context):
+    """Run the coverage report against pytest."""
+    exec_cmd = "coverage run --source=pynautobot -m pytest"
+    run_command(context, exec_cmd)
+    run_command(context, "coverage report")
+    run_command(context, "coverage html")
+
+
+@task(
+    help={
+        "pattern": "Only run tests which match the given substring. Can be used multiple times.",
+        "label": "Module path to run (e.g., tests/unit/test_foo.py). Can be used multiple times.",
+    },
+    iterable=["pattern", "label"],
+)
+def pytest(context, pattern=None, label=None):
+    """Run pytest test cases."""
+    exec_cmd = "pytest -vv --doctest-modules pynautobot/ && coverage run --source=pynautobot -m pytest && coverage report"
+    run_command(context, exec_cmd)
+
+    doc_test_cmd = "pytest -vv --doctest-modules pynautobot/"
+    pytest_cmd = "coverage run --source=pynautobot -m pytest"
+    if pattern:
+        pytest_cmd += "".join([f" -k {_pattern}" for _pattern in pattern])
+    if label:
+        pytest_cmd += "".join([f" {_label}" for _label in label])
+    coverage_cmd = "coverage report"
+    exec_cmd = " && ".join([doc_test_cmd, pytest_cmd, coverage_cmd])
+    run_command(context, exec_cmd)
+>>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
 
 
 @task(aliases=("a",))
@@ -231,7 +372,11 @@ def ruff(context, action=None, target=None, fix=False, output_format="concise"):
         if not fix:
             command += "--check "
         command += " ".join(target)
+<<<<<<< HEAD
         if not context.run(command, warn=True):
+=======
+        if not run_command(context, command):
+>>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
             exit_code = 1
 
     if "lint" in action:
@@ -240,7 +385,11 @@ def ruff(context, action=None, target=None, fix=False, output_format="concise"):
             command += "--fix "
         command += f"--output-format {output_format} "
         command += " ".join(target)
+<<<<<<< HEAD
         if not context.run(command, warn=True):
+=======
+        if not run_command(context, command):
+>>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
             exit_code = 1
 
     if exit_code != 0:
@@ -254,7 +403,11 @@ def pylint(context):
     Args:
         context (obj): Used to run specific commands
     """
+<<<<<<< HEAD
     exec_cmd = "pylint **/*.py"
+=======
+    exec_cmd = 'find . -name "*.py" | grep -vE "tests/unit" | xargs pylint'
+>>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
     run_command(context, exec_cmd)
 
 
@@ -273,6 +426,7 @@ def yamllint(context):
 def cli(context):
     """Enter the image to perform troubleshooting or dev work.
 
+<<<<<<< HEAD
     Args:
         context (obj): Used to run specific commands
     """
@@ -281,20 +435,58 @@ def cli(context):
 
 @task
 def tests(context):
+=======
+    The local flag is set in the container, so `invoke` commands run there directly and do not start Docker again.
+
+    Args:
+        context (obj): Used to run specific commands
+    """
+    dev = f"docker run -it -e INVOKE_PYNAUTOBOT_LOCAL=True -v {context.pynautobot.pwd}:/local {context.pynautobot.image_name}:{context.pynautobot.image_ver} /bin/bash"
+    context.run(f"{dev}", pty=True)
+
+
+@task(
+    help={
+        "lint-only": "Only run linters; unit tests will be excluded. (default: False)",
+    }
+)
+def tests(context, lint_only=False):
+>>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
     """Run all tests for the specified name and Python version.
 
     Args:
         context (obj): Used to run specific commands
+<<<<<<< HEAD
     """
     ruff(context)
     pylint(context)
     yamllint(context)
     pytest(context)
 
+=======
+        lint_only (bool): If True, only run linters and skip unit tests.
+    """
+    # If we are not running locally, start the docker containers so we don't have to for each test
+    # Sorted loosely from fastest to slowest
+    print("Running ruff...")
+    ruff(context)
+    print("Running yamllint...")
+    yamllint(context)
+    print("Running poetry check...")
+    lock(context, check=True)
+    print("Running pylint...")
+    pylint(context)
+    print("Running mkdocs...")
+    build_and_check_docs(context)
+    if not lint_only:
+        print("Running unit tests...")
+        pytest(context)
+>>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
     print("All tests have passed!")
 
 
 @task
+<<<<<<< HEAD
 def docs(context):
     """Build and serve docs locally for development."""
     exec_cmd = "mkdocs serve -v --dev-addr=0.0.0.0:8001"
@@ -318,5 +510,51 @@ def generate_release_notes(context, version=""):
         command += f" --version {version}"
     else:
         command += " --version `poetry version -s`"
+=======
+def build_and_check_docs(context):
+    """Build documentation and test the configuration."""
+    command = "mkdocs build --no-directory-urls --strict"
+    run_command(context, command)
+
+    # Check for the existence of a release notes file for the current version if it's not a prerelease.
+    version = context.run("poetry version --short", hide=True)
+    match = re.match(r"^(\d+)\.(\d+)\.\d+$", version.stdout.strip())
+    if match:
+        major = match.group(1)
+        minor = match.group(2)
+        release_notes_file = Path(__file__).parent / "docs" / "admin" / "release_notes" / f"version_{major}.{minor}.md"
+        if not release_notes_file.exists():
+            print(f"Release notes file `version_{major}.{minor}.md` does not exist.")
+            raise Exit(code=1)
+
+
+@task
+def docs(context):
+    """Build and serve docs locally for development."""
+    exec_cmd = "mkdocs serve -v"
+    run_command(context, exec_cmd, port="8001:8001")
+
+
+@task(
+    help={
+        "version": "Version of pynautobot to generate the release notes for.",
+        "date": "Date of the release (default: today).",
+        "keep": "Keep existing release notes files. Useful for testing. (default: False).",
+    }
+)
+def generate_release_notes(context, version="", date="", keep=False):
+    """Generate Release Notes using Towncrier."""
+    command = "poetry run towncrier build"
+    if not version:
+        version = context.run("poetry version --short", hide=True).stdout.strip()
+    command += f" --version {version}"
+    if date:
+        command += f" --date {date}"
+    command += " --keep" if keep else " --yes"
+
+    version_major_minor = ".".join(version.split(".")[:2])
+    context.run(f"poetry run python development/bin/ensure_release_notes.py --version {version_major_minor}")
+
+>>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
     # Due to issues with git repo ownership in the containers, this must always run locally.
     context.run(command)

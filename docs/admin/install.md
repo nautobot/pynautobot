@@ -1,5 +1,6 @@
 # Installation
 
+<<<<<<< HEAD
 There are two options for installing pynautobot. Installing from pypi, which is the likely install method, or if you need a particular feature branch, then option 2 installs from GitHub.
 
 === "Option 1: Install from PyPI."
@@ -99,3 +100,25 @@ pip install pynautobot==1.5.0
     Successfully installed pynautobot-1.5.0
     WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
     ```
+=======
+Option 1: Install from PyPI.
+
+```bash
+pip install pynautobot
+```
+
+Option 2: Manually install via Poetry.
+
+```bash
+git clone https://github.com/nautobot/pynautobot.git
+cd pynautobot
+curl -sSL https://install.python-poetry.org | python3 -
+poetry install
+```
+
+Option 3: Install from a GitHub branch, such as develop as shown below.
+
+```bash
+pip install git+https://github.com/nautobot/pynautobot.git@develop
+```
+>>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)

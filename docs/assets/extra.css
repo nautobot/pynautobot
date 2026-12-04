@@ -18,6 +18,7 @@
     font-size: 0.7rem;
 }
 
+<<<<<<< HEAD
 /*
 * The default max-width is 61rem which does not provide nearly enough space to present code examples or larger tables
 */
@@ -27,6 +28,8 @@
     max-width: 95%;
 }
 
+=======
+>>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
 .md-tabs__link {
     font-size: 0.8rem;
 }
@@ -47,6 +50,7 @@
     font-size: 1.2rem;
 }
 
+<<<<<<< HEAD
 /* Keep images in tables at 50px */
 .md-typeset table:not([class]) :is(img) {
     height: 50px;
@@ -61,6 +65,8 @@ th code {
     word-break: inherit !important;
 }
 
+=======
+>>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
 img.logo {
     height: 100px;
 }
@@ -80,8 +86,42 @@ img.copyright-logo {
     }
 }
 
+<<<<<<< HEAD
 /* Custom admonitions for 'version-added', 'version-changed', 'version-removed' */
 
+=======
+/* Customization for mkdocstrings */
+/* Indentation. */
+div.doc-contents:not(.first) {
+    padding-left: 25px;
+    border-left: .2rem solid var(--md-typeset-table-color);
+}
+
+/* Mark external links as such. */
+a.autorefs-external::after {
+    /* https://primer.style/octicons/arrow-up-right-24 */
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="rgb(0, 0, 0)" d="M18.25 15.5a.75.75 0 00.75-.75v-9a.75.75 0 00-.75-.75h-9a.75.75 0 000 1.5h7.19L6.22 16.72a.75.75 0 101.06 1.06L17.5 7.56v7.19c0 .414.336.75.75.75z"></path></svg>');
+    content: ' ';
+
+    display: inline-block;
+    position: relative;
+    top: 0.1em;
+    margin-left: 0.2em;
+    margin-right: 0.1em;
+
+    height: 1em;
+    width: 1em;
+    border-radius: 100%;
+    background-color: var(--md-typeset-a-color);
+}
+
+a.autorefs-external:hover::after {
+    background-color: var(--md-accent-fg-color);
+}
+
+
+/* Customization for mkdocs-version-annotations */
+>>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
 :root {
     /* Icon for "version-added" admonition: Material Design Icons "plus-box-outline" */
     --md-admonition-icon--version-added: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19V5H5v14h14m0-16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-8 4h2v4h4v2h-4v4h-2v-4H7v-2h4V7Z"/></svg>');
@@ -144,6 +184,7 @@ img.copyright-logo {
     -webkit-mask-image: var(--md-admonition-icon--version-removed);
     mask-image: var(--md-admonition-icon--version-removed);
 }
+<<<<<<< HEAD
 
 .md-typeset .tabbed-set {
     border: 0.5px solid gray;
@@ -161,3 +202,5 @@ img.copyright-logo {
     border-width: 0;
     border-left-width: 4px;
 }
+=======
+>>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)

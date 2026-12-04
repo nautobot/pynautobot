@@ -1,16 +1,27 @@
 ---
 dev_addr: "127.0.0.1:8001"
+<<<<<<< HEAD
 edit_uri: "edit/develop/pynautobot/docs"
 site_name: "pynautobot Documentation"
 site_url: "https://docs.nautobot.com/projects/pynautobot/en/latest/"
 repo_url: "https://github.com/nautobot/pynautobot/"
+=======
+edit_uri: "edit/develop/docs"
+site_name: "Pynautobot Documentation"
+site_url: "https://docs.nautobot.com/projects/pynautobot/en/latest/"
+repo_url: "https://github.com/nautobot/pynautobot"
+>>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
 copyright: "Copyright &copy; The Authors"
 theme:
   name: "material"
   navigation_depth: 4
   custom_dir: "docs/assets/overrides"
   hljs_languages:
+<<<<<<< HEAD
     - "django"
+=======
+    - "python"
+>>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
     - "yaml"
   features:
     - "content.action.edit"
@@ -25,7 +36,11 @@ theme:
     - "search.share"
     - "search.suggest"
   favicon: "assets/favicon.ico"
+<<<<<<< HEAD
   logo: "assets/nautobot_logo.svg"
+=======
+  logo: "assets/networktocode_logo.svg"
+>>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
   palette:
     # Palette toggle for light mode
     - media: "(prefers-color-scheme: light)"
@@ -42,6 +57,7 @@ theme:
       toggle:
         icon: "material/weather-night"
         name: "Switch to light mode"
+<<<<<<< HEAD
 
 validation:
   absolute_links: "warn"
@@ -57,34 +73,68 @@ extra_css:
 extra_javascript:
   - "https://code.jquery.com/jquery-3.7.1.min.js"
 
+=======
+extra_css:
+  - "assets/extra.css"
+
+>>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
 extra:
   generator: false
   ntc_sponsor: true
   social:
     - icon: "fontawesome/solid/rss"
+<<<<<<< HEAD
       link: "https://blog.networktocode.com/blog/tags/nautobot"
       name: "Network to Code Blog"
     - icon: "fontawesome/brands/youtube"
       link: "https://www.youtube.com/playlist?list=PLjA0bhxgryJ2Ts4GJMDA-tPzVWEncv4pb"
       name: "Nautobot Videos"
+=======
+      link: "https://blog.networktocode.com/"
+      name: "Network to Code Blog"
+    - icon: "fontawesome/brands/youtube"
+      link: "https://www.youtube.com/channel/UCwBh-dDdoqzxXKyvTw3BuTw"
+      name: "Network to Code Videos"
+>>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
     - icon: "fontawesome/brands/slack"
       link: "https://www.networktocode.com/community/"
       name: "Network to Code Community"
     - icon: "fontawesome/brands/github"
+<<<<<<< HEAD
       link: "https://github.com/nautobot/nautobot"
       name: "GitHub Repo"
+=======
+      link: "https://github.com/networktocode/"
+      name: "GitHub Organization"
+>>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
     - icon: "fontawesome/brands/twitter"
       link: "https://twitter.com/networktocode"
       name: "Network to Code Twitter"
 markdown_extensions:
+<<<<<<< HEAD
+=======
+  - "markdown_version_annotations":
+      admonition_tag: "???"
+>>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
   - "admonition"
   - "toc":
       permalink: true
   - "attr_list"
+<<<<<<< HEAD
   - "markdown_data_tables":
       base_path: "docs"
   - "md_in_html"
   - "pymdownx.details"
+=======
+  - "md_in_html"
+  - "markdown_data_tables":
+      base_path: "docs"
+  - "pymdownx.details"
+  # Need pymdownx.emoji for Grid icon search
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+>>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
   - "pymdownx.highlight":
       anchor_linenums: true
   - "pymdownx.inlinehilite"
@@ -96,15 +146,29 @@ markdown_extensions:
           format: !!python/name:pymdownx.superfences.fence_code_format
   - "pymdownx.tabbed":
       "alternate_style": true
+<<<<<<< HEAD
 plugins:
   - "search"
   - "mkdocs-version-annotations"
+=======
+  - "pymdownx.tilde"
+
+plugins:
+  - "search"
+  - "gen-files":
+      scripts:
+        - "docs/generate_code_reference_pages.py"
+  - "glightbox":
+      manual: true  # See https://blueswen.github.io/mkdocs-glightbox/flexibility/enable-by-image-or-page/
+  - "section-index"
+>>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
   - "mkdocstrings":
       default_handler: "python"
       handlers:
         python:
           paths: ["."]
           options:
+<<<<<<< HEAD
             heading_level: 1
             show_root_heading: true
             show_root_members_full_path: true
@@ -127,11 +191,24 @@ plugins:
         "admin/release_notes/version_1.0.md": "release_notes.md"
 watch:
   - "README.md"
+=======
+            heading_level: 2
+            show_root_heading: true
+            show_root_members_full_path: true
+            show_source: false
+
+validation:
+  absolute_links: "warn"
+  anchors: "warn"
+  omitted_files: "warn"
+  unrecognized_links: "warn"
+>>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
 
 nav:
   - Overview: "index.md"
   - User Guide:
       - Library Overview: "user/lib_overview.md"
+<<<<<<< HEAD
       - Basic:
           - "user/basic/index.md"
           - API Basic: "user/basic/api.md"
@@ -179,3 +256,22 @@ nav:
               - Virtualization: "dev/code_reference/models/virtualization.md"
   - Release Notes: "release_notes.md"
   - Nautobot Docs Home ↗︎: "https://docs.nautobot.com"
+=======
+      - Getting Started: "user/lib_getting_started.md"
+      - Using the Library: "user/lib_use_cases.md"
+      - Frequently Asked Questions: "user/faq.md"
+  - Administrator Guide:
+      - Install and Configure: "admin/install.md"
+      - Upgrade: "admin/upgrade.md"
+      - Uninstall: "admin/uninstall.md"
+      - Release Notes:
+          - "admin/release_notes/index.md"
+          - v1.0: "admin/release_notes/version_1.0.md"
+  - Developer Guide:
+      - Extending the Library: "dev/extending.md"
+      - Contributing to the Library: "dev/contributing.md"
+      - Code Reference: "dev/code_reference.md"
+      - Development Environment: "dev/dev_environment.md"
+      - Release Checklist: "dev/release_checklist.md"
+      - Architecture Design Records: "dev/arch_decision.md"
+>>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)

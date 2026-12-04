@@ -1,4 +1,5 @@
 ---
+<<<<<<< HEAD
 # Copy this file to invoke.yml and update the variables to override the defaults from tasks.py
 # pynautobot:
 #   nautobot_ver: "3.0"
@@ -8,3 +9,11 @@
 #   compose_dir: "/full/path/to/pynautobot/development"
 #   compose_files:
 #     - "docker-compose.yml"
+=======
+"pynautobot":
+  python_ver: "3.11"
+  local: false
+  # image_name: "pynautobot"
+  # image_ver: "latest"
+  # pwd: "."
+>>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
