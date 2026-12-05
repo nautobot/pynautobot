@@ -1,12 +1,9 @@
-<<<<<<< HEAD
-=======
 # Ansible Retry Files
 *.retry
 
 # Swap files
 *.swp
 
->>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
@@ -23,29 +20,18 @@ dist/
 downloads/
 eggs/
 .eggs/
-<<<<<<< HEAD
-lib64/
-lib/
-=======
 lib/
 lib64/
->>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
 parts/
 sdist/
 var/
 wheels/
-<<<<<<< HEAD
-*.egg-info/
-.installed.cfg
-*.egg
-=======
 pip-wheel-metadata/
 share/python-wheels/
 *.egg-info/
 .installed.cfg
 *.egg
 MANIFEST
->>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
 
 # PyInstaller
 #  Usually these files are written by a python script from a template
@@ -60,20 +46,14 @@ pip-delete-this-directory.txt
 # Unit test / coverage reports
 htmlcov/
 .tox/
-<<<<<<< HEAD
-=======
 .nox/
->>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
 .coverage
 .coverage.*
 .cache
 nosetests.xml
 coverage.xml
 *.cover
-<<<<<<< HEAD
-=======
 *.py,cover
->>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
 .hypothesis/
 .pytest_cache/
 
@@ -110,9 +90,6 @@ ipython_config.py
 # pyenv
 .python-version
 
-<<<<<<< HEAD
-# celery beat schedule file
-=======
 # pipenv
 #   According to pypa/pipenv#598, it is recommended to include Pipfile.lock in version control.
 #   However, in case of collaboration, if having platform-specific dependencies or dependencies
@@ -124,7 +101,6 @@ ipython_config.py
 __pypackages__/
 
 # Celery stuff
->>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
 celerybeat-schedule
 celerybeat.pid
 
@@ -155,17 +131,11 @@ venv.bak/
 .dmypy.json
 dmypy.json
 
-<<<<<<< HEAD
-# Other git repos checked out locally
-.netbox-docker-*/
-.devicetype-library/
-=======
 # Pyre type checker
 .pyre/
 
 # Editor
 .vscode/
->>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
 
 ### macOS ###
 # General
@@ -245,8 +215,6 @@ $RECYCLE.BIN/
 .idea/**/gradle.xml
 .idea/**/libraries
 
-<<<<<<< HEAD
-=======
 # Gradle and Maven with auto-import
 # When using Gradle or Maven with auto-import, you should exclude module files,
 # since they will be recreated, and may cause churn.  Uncomment if using
@@ -260,7 +228,6 @@ $RECYCLE.BIN/
 # *.iml
 # *.ipr
 
->>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
 # CMake
 cmake-build-*/
 
@@ -294,8 +261,6 @@ fabric.properties
 # Android studio 3.1+ serialized cache file
 .idea/caches/build_file_checksums.ser
 
-<<<<<<< HEAD
-=======
 ### PyCharm Patch ###
 # Comment Reason: https://github.com/joeblau/gitignore.io/issues/186#issuecomment-215987721
 
@@ -304,7 +269,6 @@ fabric.properties
 # .idea/misc.xml
 # *.ipr
 
->>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
 # Sonarlint plugin
 # https://plugins.jetbrains.com/plugin/7973-sonarlint
 .idea/**/sonarlint/
@@ -331,17 +295,6 @@ fabric.properties
 .vscode/*
 *.code-workspace
 
-<<<<<<< HEAD
-# Invoke
-invoke.yml
-
-# Rando
-creds.env
-
-# Ignore dev docker-compose overrides
-development/*.override.yml
-nautobot.sql
-=======
 # Rando
 creds.env
 development/*.txt
@@ -357,4 +310,3 @@ public
 /compose.yaml
 /dump.sql
 /pynautobot/static/*
->>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)

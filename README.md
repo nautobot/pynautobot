@@ -1,44 +1,29 @@
-<<<<<<< HEAD
 <p align="center">
   <img src="https://raw.githubusercontent.com/nautobot/pynautobot/develop/docs/nautobot_logo.png" class="logo" height="200px">
   <br>
   <a href="https://github.com/nautobot/pynautobot/actions"><img src="https://github.com/nautobot/pynautobot/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <a href="https://docs.nautobot.com/projects/pynautobot"><img src="https://readthedocs.org/projects/pynautobot/badge/"></a>
-=======
-# Pynautobot
-
-<!--
-Developer Note - Remove Me!
-
-The README will have certain links/images broken until the PR is merged into `develop`. Update the GitHub links with whichever branch you're using (main etc.) if different.
-
-The logo of the project is a placeholder (docs/images/icon-pynautobot.png) - please replace it with your app icon, making sure it's at least 200x200px and has a transparent background!
-
-To avoid extra work and temporary links, make sure that publishing docs (or merging a PR) is done at the same time as setting up the docs site on RTD, then test everything.
--->
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/nautobot/pynautobot/develop/docs/images/icon-pynautobot.png" class="logo" height="200px">
-  <br>
-  <a href="https://github.com/nautobot/pynautobot/actions"><img src="https://github.com/nautobot/pynautobot/actions/workflows/ci.yml/badge.svg?branch=main"></a>
-  <a href="https://docs.nautobot.com/projects/pynautobot/en/latest/"><img src="https://readthedocs.org/projects/pynautobot/badge/"></a>
->>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
   <a href="https://pypi.org/project/pynautobot/"><img src="https://img.shields.io/pypi/v/pynautobot"></a>
   <a href="https://pypi.org/project/pynautobot/"><img src="https://img.shields.io/pypi/dm/pynautobot"></a>
   <br>
 </p>
 
-<<<<<<< HEAD
-# pynautobot
+## Overview
 
 Python API client library for [Nautobot](https://github.com/nautobot/nautobot).
 
 > pynautobot was initially developed as a fork of [pynetbox](https://github.com/digitalocean/pynetbox/).
 > pynetbox was originally developed by Zach Moody at DigitalOcean and the NetBox Community.
 
-The complete documentation for pynautobot can be found on our [docs page](https://docs.nautobot.com/projects/pynautobot/).
+## Documentation
 
-Questions? Comments? Join us in the **#nautobot** Slack channel on [Network to Code](https://networktocode.slack.com)!
+Full documentation for this library can be found over on the [Pynautobot Docs](https://docs.nautobot.com/projects/pynautobot/en/latest/) website:
+
+- [User Guide](https://docs.nautobot.com/projects/pynautobot/en/latest/user/lib_overview/) - Overview, Using the Library, Getting Started.
+- [Administrator Guide](https://docs.nautobot.com/projects/pynautobot/en/latest/admin/install/) - How to Install, Configure, Upgrade, or Uninstall the Library.
+- [Developer Guide](https://docs.nautobot.com/projects/pynautobot/en/latest/dev/contributing/) - Extending the Library, Code Reference, Contribution Guide.
+- [Release Notes / Changelog](https://docs.nautobot.com/projects/pynautobot/en/latest/admin/release_notes/).
+- [Frequently Asked Questions](https://docs.nautobot.com/projects/pynautobot/en/latest/user/faq/).
 
 ## Installation
 
@@ -209,20 +194,6 @@ nautobot = pynautobot.api(url="http://localhost:8000", token="d6f4e314a5b5fefd16
 
 Please see [our wiki](https://github.com/nautobot/nautobot/wiki/Related-Projects)
 for a list of relevant community projects.
-=======
-## Overview
-
-> Developer Note: Add a long (2-3 paragraphs) description of what the library does, what problems it solves, etc.
-
-## Documentation
-
-Full documentation for this library can be found over on the [Pynautobot Docs](https://docs.nautobot.com/projects/pynautobot/en/latest/) website:
-
-- [User Guide](https://docs.nautobot.com/projects/pynautobot/en/latest/user/lib_overview/) - Overview, Using the Library, Getting Started.
-- [Administrator Guide](https://docs.nautobot.com/projects/pynautobot/en/latest/admin/install/) - How to Install, Configure, Upgrade, or Uninstall the Library.
-- [Developer Guide](https://docs.nautobot.com/projects/pynautobot/en/latest/dev/contributing/) - Extending the Library, Code Reference, Contribution Guide.
-- [Release Notes / Changelog](https://docs.nautobot.com/projects/pynautobot/en/latest/admin/release_notes/).
-- [Frequently Asked Questions](https://docs.nautobot.com/projects/pynautobot/en/latest/user/faq/).
 
 ### Contributing to the Documentation
 
@@ -235,4 +206,3 @@ Any PRs with fixes or improvements are very welcome!
 ## Questions
 
 For any questions or comments, please check the [FAQ](https://docs.nautobot.com/projects/pynautobot/en/latest/user/faq/) first. Feel free to also swing by the [Network to Code Slack](https://networktocode.slack.com/) (channel `#networktocode`), sign up [here](http://slack.networktocode.com/) if you don't have an account.
->>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
