@@ -1,4 +1,4 @@
-ARG PYTHON_VER
+ARG PYTHON_VER="3.11"
 
 FROM python:${PYTHON_VER}-slim
 
@@ -28,4 +28,4 @@ WORKDIR /source
 COPY . /source/
 
 # Install the app
-RUN poetry install --no-root
+RUN poetry install --no-root --with dev

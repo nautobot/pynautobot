@@ -1,0 +1,30 @@
+{
+    "cookiecutter": {
+        "codeowner_github_usernames": "@jvanderaa @jmcgill298 @joewesch @nautobot/maintain-nautobot-apps",
+        "full_name": "Network to Code, LLC",
+        "email": "info@networktocode.com",
+        "github_org": "nautobot",
+        "description": "Nautobot API client library",
+        "project_name": "pynautobot",
+        "project_slug": "pynautobot",
+        "repo_url": "https://github.com/nautobot/pynautobot",
+        "base_url": "pynautobot",
+        "project_python_name": "pynautobot",
+        "project_python_base_version": "3.11",
+        "project_with_config_settings": "no",
+        "generate_docs": "yes",
+        "version": "3.3.0",
+        "original_publish_year": "2021",
+        "_drift_manager": {
+            "template": "https://github.com/networktocode-llc/cookiecutter-ntc.git",
+            "template_dir": "python",
+            "template_ref": "main",
+            "cookie_dir": "",
+            "pull_request_strategy": "create",
+            "post_actions": [],
+            "draft": false,
+            "baked_commit_ref": "4a2c40b34016e87d1ea1df2bd0dd2d53e75d353b",
+            "drift_managed_branch": "develop"
+        }
+    }
+}

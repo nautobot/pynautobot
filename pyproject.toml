@@ -6,53 +6,76 @@ version = "3.3.0"
 description = "Nautobot API client library"
 authors = ["Network to Code, LLC <opensource@networktocode.com>"]
 readme = "README.md"
-license = "Apache-2.0"
-keywords = ["Nautobot"]
-classifiers = [
-  "Intended Audience :: Developers",
-  "Development Status :: 5 - Production/Stable",
-  "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.11",
-  "Programming Language :: Python :: 3.12",
-  "Programming Language :: Python :: 3.13",
-  "Programming Language :: Python :: 3.14",
-]
+homepage = "https://docs.nautobot.com/projects/pynautobot/en/latest/"
 repository = "https://github.com/nautobot/pynautobot"
-homepage = "https://nautobot.com"
-documentation = "https://docs.nautobot.com/projects/pynautobot/"
+documentation = "https://docs.nautobot.com/projects/pynautobot/en/latest/"
+license = "Apache-2.0"
+classifiers = [
+    "Intended Audience :: Developers",
+    "Development Status :: 5 - Production/Stable",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+
+packages = [
+    { include = "pynautobot" },
+]
 
 [tool.poetry.dependencies]
-python = "^3.11"
+python = ">=3.11,<3.15"
 requests = "^2.30.0"
 urllib3 = ">=1.26.0,<3"
 packaging = ">=23.2"
 
 [tool.poetry.group.dev.dependencies]
-requests-mock = "^1.12.1"
-pytest = "^8.1.1"
+coverage = "~7.15.4"
+pytest = "*"
 pytest-timeout = "^2.3.1"
-mkdocs = "^1.6.0"
-watchdog = "^4.0.0"
-mkdocs-material = "9.5.32"
-mkdocstrings = "0.25.2"
-mkdocs-autorefs = "1.3.1"
-mkdocs-redirects = "^1.2.2"
-mkdocstrings-python = "1.10.8"
-griffe = "1.1.1"
-markdown-data-tables = "^1.0.0"
-mkdocs-version-annotations = "^1.0.0"
+requests-mock = "^1.12.1"
+mock = "*"
 pyyaml = "^6.0.1"
-pylint = "^3.1.0"
-yamllint = "^1.35.1"
-invoke = "^2.2.0"
+pylint = "~4.0.6"
+yamllint = "~1.38.0"
+invoke = "~3.0.3"
 toml = "^0.10.2"
 attrs = "^23.2.0"
-towncrier = "^24.8.0"
-ruff = "*"
+towncrier = "~25.8.0"
+ruff = "~0.16.2"
+Markdown = "*"
+watchdog = "^4.0.0"
+
+[tool.poetry.group.docs.dependencies]
+# Rendering docs to HTML
+mkdocs = "~1.6.1"
+# Embedding YAML files into Markdown documents as tables
+markdown-data-tables = "~1.0.0"
+# Render custom markdown for version added/changed/remove notes
+markdown-version-annotations = "~1.0.1"
+# Automatically generate some files as part of mkdocs build
+mkdocs-gen-files = "~0.6.1"
+# Image lightboxing in mkdocs
+mkdocs-glightbox = "~0.5.2"
+# Use Jinja2 templating in docs - see settings.md
+mkdocs-macros-plugin = "~1.5.0"
+# Material for mkdocs theme
+mkdocs-material = "~9.7.7"
+# Handle docs redirections
+mkdocs-redirects = "~1.2.3"
+# Automatically handle index pages for docs sections
+mkdocs-section-index = "~0.3.12"
+# Automatic documentation from sources, for MkDocs
+mkdocstrings = "~1.0.6"
+# Python-specific extension to mkdocstrings
+mkdocstrings-python = "~2.0.5"
+# TODO is this needed?
+# mkdocs-autorefs = "1.3.1"
 
 [tool.ruff]
 line-length = 120
-target-version = "py312"
+target-version = "py311"
 
 [tool.ruff.lint]
 select = [
@@ -114,16 +137,24 @@ requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
 
 [tool.pytest.ini_options]
-testpaths = "tests/"
-addopts = "-vv"
+python_paths = "./"
+testpaths = [
+    "tests/"
+]
+addopts = "-vv --doctest-modules -p no:warnings --ignore-glob='*mock*'"
 
 [tool.towncrier]
 package = "pynautobot"
 directory = "changes"
-filename = "docs/release_notes.md"
-template = "changes/towncrier_template.j2"
+filename = "docs/admin/release_notes/version_3.3.md"
+template = "development/towncrier_template.j2"
 start_string = "<!-- towncrier release notes start -->"
 issue_format = "[#{issue}](https://github.com/nautobot/pynautobot/issues/{issue})"
+
+[[tool.towncrier.type]]
+directory = "breaking"
+name = "Breaking Changes"
+showcontent = true
 
 [[tool.towncrier.type]]
 directory = "security"
