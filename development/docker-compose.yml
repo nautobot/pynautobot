@@ -32,7 +32,7 @@ services:
       - "postgres"
       - "redis"
     env_file:
-      - "./dev.env"
+      - "./development.env"
     tty: true
     healthcheck:
       interval: "30s"
@@ -45,17 +45,11 @@ services:
   postgres:
     image: "postgres:17-alpine"
     env_file:
-      - "./dev.env"
+      - "./development.env"
   redis:
     image: "redis:6-alpine"
     command:
       - "sh"
       - "-c" # this is to evaluate the $REDIS_PASSWORD from the env
       - "redis-server --appendonly yes --requirepass $$REDIS_PASSWORD" ## $$ because of docker-compose
-    env_file: "./dev.env"
-  docs:
-    image: "nginx:alpine"
-    ports:
-      - "8001:80"
-    volumes:
-      - "${PWD}/docs/_build/html:/usr/share/nginx/html:ro"
+    env_file: "./development.env"

@@ -1,0 +1,2 @@
+Split the release notes into one page per minor version under `docs/admin/release_notes/`.
+Replaced the per-module code reference pages with a single generated code reference page.

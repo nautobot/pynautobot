@@ -1,0 +1,5 @@
+Consolidated the CI workflows into a single `ci.yml` that runs linting, the documentation build, and the Python and Nautobot test matrix.
+Added the `lock` and `build-and-check-docs` invoke tasks and a `--lint-only` option to `invoke tests`.
+Pinned `ruff` to `~0.16.2`.
+Renamed `development/dev.env` to `development/development.env` and removed the unused `creds.example.env` file.
+Removed the leftover Sphinx documentation files.

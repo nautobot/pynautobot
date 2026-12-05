@@ -5,7 +5,6 @@ Upgrade from PyPI.
 ```bash
 pip install pynautobot --upgrade
 ```
-<<<<<<< HEAD
 
 ???+ example "Upgrade example"
 
@@ -28,5 +27,3 @@ pip install pynautobot --upgrade
         Successfully uninstalled pynautobot-1.5.0
     Successfully installed pynautobot-2.1.1
     ```
-=======
->>>>>>> a2a019b (Cookie initially baked targeting develop by NetworkToCode Cookie Drift Manager Tool)
